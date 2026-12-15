@@ -1,4 +1,5 @@
 import Link from "next/link";
+import styles from "@/components/Button.module.css";
 
 export default function Home() {
   return (
@@ -15,15 +16,11 @@ export default function Home() {
     >
       <h1>Welcome to SmartMins</h1>
       <p>Smart Mins FE build with Next.js for Teams</p>
-      <Link
-        href="/dashboard"
-        style={{
-          marginTop: "1.5rem",
-          color: "#0070f3",
-          textDecoration: "underline",
-        }}
-      >
+      <Link href="/dashboard" className={styles.ctaButton}>
         Go to Dashboard
+        <span className={styles.arrow} aria-hidden="true">
+          →
+        </span>
       </Link>
     </main>
   );
