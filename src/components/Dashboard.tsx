@@ -1,60 +1,8 @@
 "use client";
 
 import { useState } from "react";
-
-interface Meeting {
-  id: number;
-  title: string;
-  date: string;
-  time: string;
-  participants: string[];
-}
-
-const meetings: Meeting[] = [
-  {
-    id: 1,
-    title: "Sprint Planning",
-    date: "2025-04-01",
-    time: "10:00 AM",
-    participants: ["Alice", "Bob", "Charlie"],
-  },
-  {
-    id: 2,
-    title: "Product Roadmap Review",
-    date: "2025-04-02",
-    time: "02:00 PM",
-    participants: ["David", "Eva"],
-  },
-  {
-    id: 3,
-    title: "Client Sync-up",
-    date: "2025-04-03",
-    time: "11:30 AM",
-    participants: ["Frank", "Grace", "Heidi"],
-  },
-  {
-    id: 4,
-    title: "Design Review",
-    date: "2025-04-04",
-    time: "03:00 PM",
-    participants: ["Ivan", "Judy"],
-  },
-  {
-    id: 5,
-    title: "Retrospective",
-    date: "2025-04-05",
-    time: "04:30 PM",
-    participants: ["Alice", "Bob", "Eva", "Frank"],
-  },
-];
-
-const mockSummaries: Record<number, string> = {
-  1: "Discussed sprint goals, finalized backlog items, and assigned tasks for the upcoming two-week sprint. Team agreed to prioritize the authentication module.",
-  2: "Reviewed the Q2 product roadmap, aligned on key milestones, and identified dependencies with the design team. Next steps include stakeholder sign-off.",
-  3: "Client raised concerns about delivery timelines. Team committed to a revised schedule and agreed to share a detailed plan by end of week.",
-  4: "Walked through new UI mockups for the dashboard feature. Feedback was positive; minor tweaks requested for color contrast and spacing.",
-  5: "Team reflected on the previous sprint – celebrated wins in deployment automation and identified blockers around code review turnaround time.",
-};
+import { meetings } from "@/data/meetings";
+import styles from "./Dashboard.module.css";
 
 export default function Dashboard() {
   const [selectedMeetingId, setSelectedMeetingId] = useState<number | null>(
@@ -65,17 +13,9 @@ export default function Dashboard() {
     meetings.find((m) => m.id === selectedMeetingId) || null;
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh" }}>
+    <div className={styles.container}>
       {/* Left Panel: Meeting List */}
-      <aside
-        style={{
-          width: "320px",
-          borderRight: "1px solid #e0e0e0",
-          padding: "1.5rem 1rem",
-          overflowY: "auto",
-          backgroundColor: "#fafafa",
-        }}
-      >
+      <aside className={styles.sidebar}>
         <h2 style={{ marginBottom: "1rem", fontSize: "1.1rem" }}>Meetings</h2>
         <ul
           style={{
@@ -91,6 +31,7 @@ export default function Dashboard() {
               <li key={meeting.id}>
                 <button
                   onClick={() => setSelectedMeetingId(meeting.id)}
+                  aria-pressed={isSelected}
                   style={{
                     width: "100%",
                     textAlign: "left",
@@ -115,7 +56,7 @@ export default function Dashboard() {
       </aside>
 
       {/* Right Panel: Summary */}
-      <main style={{ flex: 1, padding: "2rem" }}>
+      <main className={styles.main}>
         {selectedMeeting ? (
           <div>
             <h1 style={{ marginBottom: "0.25rem" }}>{selectedMeeting.title}</h1>
@@ -130,12 +71,14 @@ export default function Dashboard() {
               Summary
             </h2>
             <p style={{ lineHeight: 1.6, color: "#333" }}>
-              {mockSummaries[selectedMeeting.id] ??
+              {selectedMeeting.summary ??
                 "No summary available for this meeting."}
             </p>
           </div>
         ) : (
-          <div style={{ color: "#888", textAlign: "center", marginTop: "4rem" }}>
+          <div
+            style={{ color: "#888", textAlign: "center", marginTop: "4rem" }}
+          >
             <p>Select a meeting from the list to view its summary.</p>
           </div>
         )}
