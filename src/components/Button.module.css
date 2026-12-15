@@ -1,0 +1,34 @@
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 1.5rem;
+  padding: 12px 24px;
+  border-radius: 6px;
+  border: 1px solid #2f4b68;
+  background-color: transparent;
+  color: #16324f;
+  font-size: 14px;
+  font-weight: 500;
+  font-family: inherit;
+  text-decoration: none;
+  line-height: 1;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.ctaButton:hover {
+  background-color: #2f4b68;
+  color: #ffffff;
+  border-color: #2f4b68;
+}
+
+.arrow {
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.ctaButton:hover .arrow {
+  transform: translateX(4px);
+}
