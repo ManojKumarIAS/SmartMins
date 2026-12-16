@@ -55,4 +55,13 @@ export const meetings: Meeting[] = [
     summary:
       "Team reflected on the previous sprint – celebrated wins in deployment automation and identified blockers around code review turnaround time.",
   },
+  {
+    id: 6,
+    title: "Backlog Grooming",
+    date: "2025-04-06",
+    time: "01:00 PM",
+    participants: ["Charlie", "David", "Heidi"],
+    summary:
+      "Reviewed and refined upcoming backlog items, clarified acceptance criteria, and re-prioritized tasks ahead of the next sprint planning session.",
+  },
 ];
